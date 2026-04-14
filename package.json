@@ -1,0 +1,33 @@
+{
+  "name": "kboom",
+  "version": "0.1.0",
+  "description": "Drop-in canvas particle effects — explosions, confetti, sparks, smoke. Zero deps, one file.",
+  "main": "kboom.js",
+  "browser": "kboom.js",
+  "files": [
+    "kboom.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "demo": "python3 -m http.server 8080 --directory demo"
+  },
+  "keywords": [
+    "canvas",
+    "particles",
+    "confetti",
+    "explosion",
+    "animation",
+    "effects"
+  ],
+  "author": "RochaStudios",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alejandrodelarocha/kboom.git"
+  },
+  "homepage": "https://rochastudios.ai/kboom",
+  "bugs": {
+    "url": "https://github.com/alejandrodelarocha/kboom/issues"
+  }
+}

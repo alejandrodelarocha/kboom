@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>kboom.js — canvas particle effects</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#0A1628;color:#F0F4F4;overflow:hidden}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;position:relative;z-index:1}
+  h1{font-size:clamp(36px,7vw,72px);font-weight:900;letter-spacing:-0.02em;margin-bottom:12px}
+  h1 span{color:#FFD54F}
+  p.tag{font-size:clamp(15px,2vw,18px);color:#8A9EAA;margin-bottom:36px;max-width:520px;line-height:1.5}
+  .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  button.fx{background:#00687A;color:#FFFFFF;border:3px solid transparent;padding:18px 28px;font-size:18px;font-weight:700;border-radius:12px;cursor:pointer;font-family:inherit;transition:all .15s;min-width:160px}
+  button.fx:hover{background:#1FA3B8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(31,163,184,.35)}
+  button.fx[data-preset=confetti]{background:#FFD54F;color:#0A1628}
+  button.fx[data-preset=confetti]:hover{background:#FFE082}
+  button.fx[data-preset=smoke]{background:#3A4A58}
+  button.fx[data-preset=smoke]:hover{background:#5A6A78}
+  .hint{margin-top:28px;font-size:13px;color:#5A7A8A}
+  .snippet{margin-top:18px;max-width:640px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px 16px;font-family:"SF Mono",Monaco,monospace;font-size:13px;text-align:left;color:#F0F4F4;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+  .brand{position:absolute;top:20px;left:24px;font-size:13px;color:#5A7A8A;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .brand a{color:#FFD54F;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="brand"><a href="https://rochastudios.ai">RochaStudios</a> / kboom.js</div>
+<div class="wrap">
+  <h1>K<span>BOOM</span>.js</h1>
+  <p class="tag">Drop-in canvas particle effects. Zero dependencies, zero assets, one file. Click a button or click anywhere on the page.</p>
+  <div class="btns">
+    <button class="fx" data-preset="explosion">💥 Explosion</button>
+    <button class="fx" data-preset="confetti" style="color:#0A1628">🎉 Confetti</button>
+    <button class="fx" data-preset="spark">⚡ Spark</button>
+    <button class="fx" data-preset="smoke">💨 Smoke</button>
+  </div>
+  <p class="hint">Click anywhere on the page to fire a random preset.</p>
+  <div class="snippet">&lt;script src="kboom.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  kboom.fire({ x: 400, y: 300, preset: "explosion" });
+&lt;/script&gt;</div>
+</div>
+
+<script src="../kboom.js"></script>
+<script>
+  document.querySelectorAll("button.fx").forEach((b) => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const r = b.getBoundingClientRect();
+      kboom.fire({ x: r.left + r.width / 2, y: r.top + r.height / 2, preset: b.dataset.preset });
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("button")) return;
+    const presets = ["explosion", "confetti", "spark", "smoke"];
+    kboom.fire({ x: e.clientX, y: e.clientY, preset: presets[(Math.random() * presets.length) | 0] });
+  });
+  setTimeout(() => kboom.fire({ x: innerWidth/2, y: innerHeight/2, preset: "confetti" }), 400);
+</script>
+</body>
+</html>
